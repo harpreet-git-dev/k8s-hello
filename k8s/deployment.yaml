@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+meta
+  name: hello-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hello-app
+  template:
+    meta
+      labels:
+        app: hello-app
+    spec:
+      containers:
+      - name: hello-app
+        image: ghcr.io/YOUR_GITHUB_USERNAME/k8s-hello:latest
+        ports:
+        - containerPort: 8080
